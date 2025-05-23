@@ -8,11 +8,13 @@
     <link rel="stylesheet" href="/assets/css/style.css">
   </head>
   <body>
-    {% include layout/ctxtnav.html %}
-    <div id="content" class="wiki narrow">
-      <div class="wikipage searchable">
-        <div id="wikipage" class="trac-content borderless">
-          {{ content }}
+    <div id="center">
+      {% include layout/ctxtnav.html %}
+      <div id="content" class="wiki narrow">
+        <div class="wikipage searchable">
+          <div id="wikipage" class="trac-content borderless">
+            {{ content }}
+          </div>
         </div>
       </div>
     </div>
