@@ -4,7 +4,7 @@ layout: wiki
 
 # Contributions to VirtualBox
 
-We are contacting past contributors to ask whether they wish to be listed here.  If you have contributed to !VirtualBox in the past and have not heard from us (or would like to suggest corrections) please feel free to [wiki:Community contact us]!
+We are contacting past contributors to ask whether they wish to be listed here.  If you have contributed to VirtualBox in the past and have not heard from us (or would like to suggest corrections) please feel free to [contact us](Community)!
 
 ## Technical contributions
 

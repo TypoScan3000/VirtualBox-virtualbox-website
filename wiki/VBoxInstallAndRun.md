@@ -29,7 +29,7 @@ A quicker alternative is to get pskill from http://www.sysinternals.com/Utilitie
   pskill VBoxSDS
   ```
 
-If you don't want to debug assertions, you can start !VirtualBox with:
+If you don't want to debug assertions, you can start VirtualBox with:
   ```wiki
   set VBOX_ASSERT=none
   set VBOX_LOG=...

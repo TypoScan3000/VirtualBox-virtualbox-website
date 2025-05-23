@@ -1,8 +1,12 @@
+---
+layout: wiki
+---
+
 # User accounts on virtualbox.org
 
-We have now added user accounts to this site to allow you to use our [wiki:"Bugtracker" bugtracker] and [forums.](https://forums.virtualbox.org)
+We have now added user accounts to this site to allow you to use our [bugtracker](Bugtracker) and [forums.](https://forums.virtualbox.org)
 
-If you are not yet logged into virtualbox.org, you will see a link on the top right. Follow the "[/login Login]" link to sign up an Oracle Single Sign On account. Once you have successfully registered an account, you can login. You can now create new tickets (bug reports) in the bugtracker and post new comments in existing tickets.
+If you are not yet logged into virtualbox.org, you will see a link on the top right. Follow the "[Login](/login)" link to sign up an Oracle Single Sign On account. Once you have successfully registered an account, you can login. You can now create new tickets (bug reports) in the bugtracker and post new comments in existing tickets.
 
 You do _not_ need a user account for anything else. You can read all tickets and forums without being logged in.
 

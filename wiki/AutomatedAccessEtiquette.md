@@ -1,3 +1,7 @@
+---
+layout: wiki
+---
+
 ## Etiquette for automated accesses to pages on `virtualbox.org`
 
 It's a waste of time but the web admins for `virtualbox.org` have to spend an increasing amount of time to fend off server overload caused by rogue crawlers and scripts which access certain pages over and over again.
