@@ -14,40 +14,40 @@ These instructions will also build the Guest Additions - the Linux parts only, a
 
 You need:
 
- * *GCC 3.3.3 or later (except for the GCC 4.0.x series).* GCC 4.4.1 is recommended.
- * *IASL* (Intel ACPI compiler)
- * *Yasm 1.3 or later* (yasm, Yasm Modular Assembler Project)
- * *xsltproc* (libxslt, XML style sheet processor)
- * *libxml2* (required for _VBox version >= 1.6_, XML file handling)
- * *libxslt1* (required for _VBox version >= 1.6_, XML file transformation)
- * *libXcursor* (required to support color mouse pointers in the guest)
- * *libxinerama*
- * *librandr*
- * *Qt 5.x.y* (with x >= 6, including the OpenGL part; required for _VBox version >= 5.2_)
- * *libIDL*
- * *libSDL* (SDL frontend)
- * *ALSA* (audio backend)
- * *PulseAudio* (audio backend)
- * *libhal* (detect host floppy/DVD)
- * *libcap* (CAP_NET_RAW for ICMP sockets in NAT)
- * *libdevmapper*
- * *libpam0g* (PAM support for the guest additions, required for _VBox version >= 3.2_)
- * *python-dev* (Python bindings)
- * *gsoap* (webservice API, version 2.8.50 or higher)
- * *Java SE 6 JDK* (Java API bindings, both webservice and XPCOM)
- * *Xmu* (for OpenGL)
- * *Mesa* (for OpenGL)
- * *glslangValidator* (for 3D acceleration)
- * *cURL* (version 7.16.1 or higher, required for _VBox version >= 3.0_)
- * *Java JDK* (required to generate the Java bindings)
- * *makeself* (for creating the generic installer package, required for _VBox version >= 4.0_)
- * *pdflatex* (normally provided by *texlive-latex-base*)
- * *ia32-libs* or *lib32z1* (various libraries needed for compiling the 32-bit guest additions, newer versions of Debian/Ubuntu use *lib32z1*)
- * *libc6-dev-i386* (libc6 i386 development headers)
- * *lib32gcc1* (gcc support for i386)
- * *gcc-multilib* (gcc support for i386)
- * *lib32stdc++6* (libstdc++ for i386)
- * *g++-multilib* (g++ support for i386)
+ * **GCC 3.3.3 or later (except for the GCC 4.0.x series).** GCC 4.4.1 is recommended.
+ * **IASL** (Intel ACPI compiler)
+ * **Yasm 1.3 or later** (yasm, Yasm Modular Assembler Project)
+ * **xsltproc** (libxslt, XML style sheet processor)
+ * **libxml2** (required for _VBox version >= 1.6_, XML file handling)
+ * **libxslt1** (required for _VBox version >= 1.6_, XML file transformation)
+ * **libXcursor** (required to support color mouse pointers in the guest)
+ * **libxinerama**
+ * **librandr**
+ * **Qt 5.x.y** (with x >= 6, including the OpenGL part; required for _VBox version >= 5.2_)
+ * **libIDL**
+ * **libSDL** (SDL frontend)
+ * **ALSA** (audio backend)
+ * **PulseAudio** (audio backend)
+ * **libhal** (detect host floppy/DVD)
+ * **libcap** (CAP_NET_RAW for ICMP sockets in NAT)
+ * **libdevmapper**
+ * **libpam0g** (PAM support for the guest additions, required for _VBox version >= 3.2_)
+ * **python-dev** (Python bindings)
+ * **gsoap** (webservice API, version 2.8.50 or higher)
+ * **Java SE 6 JDK** (Java API bindings, both webservice and XPCOM)
+ * **Xmu** (for OpenGL)
+ * **Mesa** (for OpenGL)
+ * **glslangValidator** (for 3D acceleration)
+ * **cURL** (version 7.16.1 or higher, required for _VBox version >= 3.0_)
+ * **Java JDK** (required to generate the Java bindings)
+ * **makeself** (for creating the generic installer package, required for _VBox version >= 4.0_)
+ * **pdflatex** (normally provided by **texlive-latex-base**)
+ * **ia32-libs** or **lib32z1** (various libraries needed for compiling the 32-bit guest additions, newer versions of Debian/Ubuntu use **lib32z1**)
+ * **libc6-dev-i386** (libc6 i386 development headers)
+ * **lib32gcc1** (gcc support for i386)
+ * **gcc-multilib** (gcc support for i386)
+ * **lib32stdc++6** (libstdc++ for i386)
+ * **g++-multilib** (g++ support for i386)
 
 On Debian-based systems, the following command should install the required packages:
 
@@ -111,7 +111,7 @@ On Arch Linux, try the following:
 
 ## Special tweaks for 64 bit binaries
 
-Building on a *64bit* host still requires 32bit libraries and build tools as the Guest Additions which are part of the build process are 32bit. Note that on 64bit Ubuntu systems some links to shared libraries are missing. This can be fixed with
+Building on a *64bit** host still requires 32bit libraries and build tools as the Guest Additions which are part of the build process are 32bit. Note that on 64bit Ubuntu systems some links to shared libraries are missing. This can be fixed with
   ```wiki
   ln -s libX11.so.6    /usr/lib32/libX11.so
   ln -s libXTrap.so.6  /usr/lib32/libXTrap.so
@@ -129,7 +129,7 @@ Building on a *64bit* host still requires 32bit libraries and build tools as the
   ```
  If it finds everything it needs, it will create a file called 'AutoConfig.kmk' containing paths to the various tools on your system. Also, it will create an environment setup script called `env.sh`.  This step only has to be done once (if something changes in your build tool setup, you might have to repeat it but keep in mind that both output files will be overwritten).
 
- The switch _--disable-hardening_ should *not* be used for building packages for redistribution or for production use.
+ The switch _--disable-hardening_ should **not** be used for building packages for redistribution or for production use.
 
  2. Whenever you want to build VirtualBox, you have to open a shell and source the generated environment setup script 'env.sh', i.e. do
   ```wiki
@@ -153,22 +153,29 @@ Building on a *64bit* host still requires 32bit libraries and build tools as the
 Never disable hardening (see previous section) when creating packages for redistribution.
 
 To be more LSB-compliant, change the default pathes which are used by the VirtualBox binaries to find their components. Add the following build variables to LocalConfig.kmk:
- _VBOX_PATH_APP_PRIVATE_ARCH := /usr/lib/virtualbox_::
-  This is the application's private directory, architecture-dependent.
- _VBOX_PATH_SHARED_LIBS := $(VBOX_PATH_APP_PRIVATE_ARCH)_::
-  Where to put the shared libraries, usually the same directory as the private path as the VirtualBox shared libraries are normally not used by any other application.
- _VBOX_WITH_ORIGIN :=_::
-  Disable _RPATH=$ORIGIN_ and use a fixed _RUNPATH_.
- _VBOX_WITH_RUNPATH := $(VBOX_PATH_APP_PRIVATE_ARCH)_::
-  Set _RUNPATH_ to the directory where our shared libraries can be found.
- _VBOX_PATH_APP_PRIVATE := /usr/share/virtualbox_::
-  This is the applications's private directory, not architecture-dependent.
- _VBOX_PATH_APP_DOCS := /usr/share/doc/virtualbox_::
-  Set the directory containing the documentation. The file VirtualBox.chm and UserManual.pdf are searched within this directory.
- _VBOX_WITH_TESTCASES :=_::
-  Save compile time by not building the testcases.
- _VBOX_WITH_TESTSUITE :=_::
-  Save compile time by not building the testsuite.
+ **_VBOX_PATH_APP_PRIVATE_ARCH := /usr/lib/virtualbox_**
+  : This is the application's private directory, architecture-dependent.
+
+ **_VBOX_PATH_SHARED_LIBS := $(VBOX_PATH_APP_PRIVATE_ARCH)_**
+  : Where to put the shared libraries, usually the same directory as the private path as the VirtualBox shared libraries are normally not used by any other application.
+
+ **_VBOX_WITH_ORIGIN :=_**
+  : Disable _RPATH=$ORIGIN_ and use a fixed _RUNPATH_.
+
+ **_VBOX_WITH_RUNPATH := $(VBOX_PATH_APP_PRIVATE_ARCH)_**
+  : Set _RUNPATH_ to the directory where our shared libraries can be found.
+
+ **_VBOX_PATH_APP_PRIVATE := /usr/share/virtualbox_**
+  : This is the applications's private directory, not architecture-dependent.
+
+ **_VBOX_PATH_APP_DOCS := /usr/share/doc/virtualbox_**
+  : Set the directory containing the documentation. The file VirtualBox.chm and UserManual.pdf are searched within this directory.
+
+ **_VBOX_WITH_TESTCASES :=_**
+  : Save compile time by not building the testcases.
+
+ **_VBOX_WITH_TESTSUITE :=_**
+  : Save compile time by not building the testsuite.
 
 
 
