@@ -1,4 +1,4 @@
-<span>VirtualBox 7.1.8 Extension Pack</span>
+<p><span>VirtualBox 7.1.8 Extension Pack</span></p>
 <div id="license-agreement">
 
 <p>
