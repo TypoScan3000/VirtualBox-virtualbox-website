@@ -27,7 +27,7 @@ Currently, the following mailing lists exist:
 
  * *VirtualBox trac tickets list*
 
- This *read-only* mailing lists receives automatic notifications from the [wiki:"Bugtracker"] installed on this site. Each time somebody creates or updates a ticket, the bugtracker sends a notice to this mailing list. If you would like to receive copies of all these notifications, subscribe to this list. The list is read-only, i.e. only the bugtracker can post here.
+ This *read-only* mailing lists receives automatic notifications from the [bug tracker](Bugtracker) installed on this site. Each time somebody creates or updates a ticket, the bugtracker sends a notice to this mailing list. If you would like to receive copies of all these notifications, subscribe to this list. The list is read-only, i.e. only the bugtracker can post here.
 
  List address: <https://www.virtualbox.org/mailman/listinfo/vbox-trac> <br/>
 

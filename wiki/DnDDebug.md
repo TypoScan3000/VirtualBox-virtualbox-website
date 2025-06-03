@@ -23,7 +23,7 @@ As always when it comes to diagnosing problems with VirtualBox the appropriate V
   ```wiki
   VBOX_RELEASE_LOG=guest_dnd.e.l.l2.l3.f
   ```
-   set (see the description of the [wiki:VBoxLogging logging facility] for more background). On Windows you
+   set (see the description of the [logging facility](VBoxLogging) for more background). On Windows you
    can use
   ```wiki
   setx VBOX_RELEASE_LOG "guest_dnd.e.l.l2.l3.f" /M
@@ -100,7 +100,7 @@ The resulting logfile in "C:\Temp\VBoxTray.log" on the guest drop issue should n
 
 ## Collecting and supplying the log files
 
-Please collect the VBox.log from the host and the guest (either VBoxClient.log or VBoxTray.log, depending on which guest you are running), pack those (ZIP, RAR) into an archive and submit that archive as part of a new bug report at our [public bug tracker](https://www.virtualbox.org/wiki/Bugtracker).
+Please collect the VBox.log from the host and the guest (either VBoxClient.log or VBoxTray.log, depending on which guest you are running), pack those (ZIP, RAR) into an archive and submit that archive as part of a new bug report at our [public bug tracker](Bugtracker).
 
 So in short, submit these logs:
 

@@ -4,7 +4,7 @@ layout: wiki
 
 # VirtualBox HOWTOs and tutorials
 
-This page contains documentation submitted by users about how to do interesting things with VirtualBox.  Contributions (including corrections and enhancements to existing tutorials) are always welcome, and may be submitted to the [wiki:"Mailing_lists" vbox-users mailing list].
+This page contains documentation submitted by users about how to do interesting things with VirtualBox.  Contributions (including corrections and enhancements to existing tutorials) are always welcome, and may be submitted to the [vbox-users mailing list](Mailing_lists).
 
 Please note that Sun is not the author of the following documents and cannot be held responsible for any problems arising from following the instructions contained in them.
 
