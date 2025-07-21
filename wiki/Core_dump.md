@@ -19,7 +19,7 @@ VirtualBox is (as of version 2.0.0) a system application which can be started fr
 
 The procedure for actually creating a core dump is similar on most Linux systems, but on Ubuntu it is slightly different due to the Ubuntu crash reporting tool (Apport).
 
-## To create a core dump on an Ubuntu system == <a id="Ubuntu"></a>
+## To create a core dump on a Ubuntu system <a id="Ubuntu"></a>
 
 create a file called ".config/apport/settings" in your home directory with the contents
   ```wiki
@@ -28,7 +28,7 @@ create a file called ".config/apport/settings" in your home directory with the c
   ```
 and run VirtualBox.  Any crashes of VirtualBox after you have created the file will cause a crash report to be created in /var/crash with a name like "_usr_lib_virtualbox_VirtualBox.1000.crash".  Do not accept the offer to "Send an error report to help fix this problem".  You can extract the core file using the "apport-unpack" tool, or if you are unsure you can just send us the full crash report file.  To stop crash files being created for non-system applications delete the file that you created again.
 
-## To create a core dump on non-Ubuntu systems == <a id="OtherLinux"></a>
+## To create a core dump on non-Ubuntu systems <a id="OtherLinux"></a>
 
 start VirtualBox from a command line (e.g. xterm):
   ```wiki
@@ -40,9 +40,11 @@ or if possible start the virtual machine directly:
   ```wiki
   $ ulimit -c unlimited
   $ echo -n 1 | sudo tee /proc/sys/kernel/core_uses_pid
-  $ /usr/lib/virtualbox/VirtualBox -startvm VM_NAME
+  $ /usr/lib/virtualbox/VirtualBoxVM -startvm VM_NAME
   ```
 Ensure that *no* startup script (`~/.bashrc`, `~/.bash_profile`, `~/.profile`) contains an instruction like `ulimit -c 0` as the limit cannot be increased once it was set to zero.
+
+If you run the VM headless, use `/usr/lib/virtualbox/VirtualBoxVM` above instead of `/usr/lib/virtualbox/VirtualBoxVM`.
 
 When VirtualBox or one of its processes crashes, a file core.<pid> is created in the current directory. Be aware that core dumps can be very huge. Please compress the file before submitting it to a bug report. Or better don't attach the file to a report. Note that this core dump can contain a memory dump of your guest which can include sensitive information. Send it to alexander _dot_ eichner _at_ oracle _dot_ com if the compressed file is smaller than 5MB. Contact me directly otherwise so we can look for another solution to get the core dump to us.
 
@@ -52,7 +54,7 @@ If several core files are created, you can check which process created them usin
   ```
 to be sure of the right one to send.
 
-# How to create dumps on Mac OS X = <a id="OSX"></a>
+# How to create dumps on Mac OS X <a id="OSX"></a>
 To create a core dump on Mac OS X, start VirtualBox from a command line:
   ```wiki
   $ ulimit -c unlimited
@@ -61,7 +63,7 @@ To create a core dump on Mac OS X, start VirtualBox from a command line:
 or better start the VM directly:
   ```wiki
   $ ulimit -c unlimited
-  $ /Applications/VirtualBox.app/Contents/MacOS/VirtualBox -startvm VM_NAME
+  $ /Applications/VirtualBox.app/Contents/MacOS/VirtualBoxVM -startvm VM_NAME
   ```
 Ensure that *no* startup script (`~/.bashrc`, `~/.bash_profile`, `~/.profile`) contains an instruction like `ulimit -c 0` as the limit cannot be increased once it was set to zero.
 
@@ -100,37 +102,37 @@ Now to obtain a core dump for the VM process, run:
   VBoxManage startvm <vmname>
   ```
 
-# Forcing VirtualBox to terminate with a core dump = <a id="Forcing"></a>
+# Forcing VirtualBox to terminate with a core dump <a id="Forcing"></a>
 Sometimes it is required to force a VirtualBox process to terminate, for example, a VM hangs for some unknown reason. On Linux, this can be done as follows:
   ```wiki
   $ ulimit -c unlimited
   $ sudo echo -n 1 > /proc/sys/fs/suid_dumpable
-  $ /usr/lib/virtualbox/VirtualBox -startvm VM_NAME &
-  $ pidof VirtualBox
+  $ /usr/lib/virtualbox/VirtualBoxVM -startvm VM_NAME &
+  $ pidof VirtualBoxVM
   7145
   $ kill -4 7145
   ```
 As an alternative to _kill_ you can do
   ```wiki
-  $ pidof VirtualBox
+  $ pidof VirtualBoxVM
   7145
   $ gcore 7145
   ```
 On Mac OS X:
   ```wiki
   $ ulimit -c unlimited
-  $ /Applications/VirtualBox.app/Contents/MacOS/VirtualBox -startvm VM_NAME &
-  $ ps aux|grep VirtualBox
-  ... 7145 ... VirtualBox ...
+  $ /Applications/VirtualBox.app/Contents/MacOS/VirtualBoxVM -startvm VM_NAME &
+  $ ps aux|grep VirtualBoxVM
+  ... 7145 ... VirtualBoxVM ...
   $ kill -4 7145
   ```
 
 On Solaris:
   ```wiki
   # ulimit -c unlimited
-  # /opt/VirtualBox/amd64/bin/VirtualBox -startvm VM_NAME &
-  # ps -ef|grep VirtualBox
-  ... 7145 ... VirtualBox ...
+  # /opt/VirtualBox/amd64/bin/VirtualBoxVM -startvm VM_NAME &
+  # ps -ef|grep VirtualBoxVM
+  ... 7145 ... VirtualBoxVM ...
   # kill -4 7145
   ```
 
@@ -143,7 +145,7 @@ Passing the signal number 4 (`SIGILL`) is essential! The same applies to the alt
 
 
 
-# Minidumps on Windows = <a id="WindowsMiniDumps"></a>
+# Minidumps on Windows <a id="WindowsMiniDumps"></a>
 
 On Windows so-called Mini Dumps are available for *application crashes* and/or investigating purposes. To enable creating such Mini Dumps for a specific application, Windows offers the following tools:
 
@@ -170,7 +172,7 @@ For more detailed information visit [this](http://social.technet.microsoft.com/w
 ## Using the Process Explorer
 The process explorer (Windows Sysinternals) allows to create a minidump or a full application dump using the context menu. Of course this helps only if the process didn't terminate due to a crash.
 
-## Creating a kernel dump when a Bluescreen (BSOD) occurred == <a id="WindowsBSODs"></a>
+## Creating a kernel dump when a Bluescreen (BSOD) occurred <a id="WindowsBSODs"></a>
 
 Windows automatically should create a kernel dump for you if a Bluescreen occurred. However, you might want to enable creating a more verbose kernel dump which then would help us a bit better.
 
