@@ -16,7 +16,7 @@ Note: Please also be aware that drag and drop (DnD) support at the moment only i
 
 ## Collecting information from the host
 
-As always when it comes to diagnosing problems with VirtualBox the appropriate VBox.log is useful to have. To gather more verbose information about the actual drag an drop operation, please do the following:
+As always when it comes to diagnosing problems with VirtualBox the appropriate VBox.log is useful to have. To gather more verbose information about the actual drag and drop operation, please do the following:
 
    * Shut down all VM instances and VirtualBox programs, including VBoxSVC.
    * Run VirtualBox from the command line with the environment variable
@@ -94,8 +94,8 @@ The resulting logfile in "C:\Temp\VBoxTray.log" on the guest drop issue should n
 {: .table .wiki}
 | *Question*  | *Answer*  |
 |----------- -|--------- -|
-|VBox.log does not contain and verbose drag'n drop output.| Make sure that the VBoxSVC (VBoxSVC[.exe]) and VM (VirtualBoxVM[.exe]) processes inherited **all** VBOX_RELEASE_LOG_XXX environment variables. Try restarting the host if they don't. |
-|VBoxTray.log does not contain and verbose drag'n drop output.| Make sure that VBoxTray was started manually with the parameters specified above and that the log output directory is accessible for VBoxTray. |
+|VBox.log does not contain any verbose drag'n drop output.| Make sure that the VBoxSVC (VBoxSVC[.exe]) and VM (VirtualBoxVM[.exe]) processes inherited **all** VBOX_RELEASE_LOG_XXX environment variables. Try restarting the host if they don't. |
+|VBoxTray.log does not contain any verbose drag'n drop output.| Make sure that VBoxTray was started manually with the parameters specified above and that the log output directory is accessible for VBoxTray. |
 |The command *setx* does not work on my Windows guest or host. What to do?| Older Windows operating systems (such as Windows XP) don't have the command *setx* available. You have to install the "Windows XP Support Tools" first: [Download](http://www.microsoft.com/en-us/download/details.aspx?id=18546)|
 
 ## Collecting and supplying the log files

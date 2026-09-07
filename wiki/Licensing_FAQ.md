@@ -12,7 +12,7 @@ This page answers questions you may have about VirtualBox and its licensing. Thi
 
  The VirtualBox Extension Pack is freely available under the [VirtualBox Extension Pack Personal Use and Educational License](VirtualBox_PUEL) (PUEL) for personal and educational use. For a fee, the VirtualBox Extension Pack is also available for most commercial, non-distribution uses restricted by the PUEL.
 
- More information about the the VirtualBox Extension Pack can be found on this [Oracle VirtualBox](http://www.oracle.com/us/technologies/virtualization/virtualbox/overview/index.html) page, which also contains a link to the [Oracle Store](https://shop.oracle.com/apex/f?p=dstore:product:25714122115624::NO:RP,6:P6_LPI,P6_PPI:114347640102492137513432) where you can directly buy licenses for commercial use. Please contact Oracle for additional information.
+ More information about the VirtualBox Extension Pack can be found on this [Oracle VirtualBox](http://www.oracle.com/us/technologies/virtualization/virtualbox/overview/index.html) page, which also contains a link to the [Oracle Store](https://shop.oracle.com/apex/f?p=dstore:product:25714122115624::NO:RP,6:P6_LPI,P6_PPI:114347640102492137513432) where you can directly buy licenses for commercial use. Please contact Oracle for additional information.
 
  For information about rights to distribute the VirtualBox Extension Pack, please contact `vbox_oem_sales_ww``@or``acle.com`.
 

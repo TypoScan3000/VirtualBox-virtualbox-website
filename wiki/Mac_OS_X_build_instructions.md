@@ -27,11 +27,11 @@ layout: wiki
  * Qt/Mac 5.6 or later (http://qt.nokia.com/downloads/qt-for-open-source-cpp-development-on-mac-os-x) <br />
 
  * Loading self-built kernel extensions (kexts) on more recent OS X may require changes to the system config unless you have a kext signing certificate and is running 10.14 (High Sierra) or earlier.
-   For 10.11 (El Capitan) and later boot to the recovery partition and either enabling loading of unsigned kexts:
+   For 10.11 (El Capitan) and later boot to the recovery partition and either enable loading of unsigned kexts:
   ```wiki
   csrutil enable --without kext
   ```
-   or disable SIP all together:
+   or disable SIP altogether:
   ```wiki
   csrutil disable
   ```
@@ -66,7 +66,7 @@ layout: wiki
 
 ## Running VirtualBox
 
- 1. Load all the kernel extension modules. These can be found in `out/darwin.x86/release/dist` along with a small script (`loadall.sh`) to load them. Execute and make sure the modules loads successfully.
+ 1. Load all the kernel extension modules. These can be found in `out/darwin.x86/release/dist` along with a small script (`loadall.sh`) to load them. Execute and make sure the modules load successfully.
  2. Enter `out/darwin.x86/release/dist/VirtualBox.app/Contents/MacOS/`.
  3. Run `./VirtualBox`
 

@@ -9,8 +9,8 @@ Please feel free to send documentation patches to the vbox-dev [mailing list](Ma
 
 The generic description of the IPRT logging facility is found in [Runtime/VBox/log-vbox.cpp](/browser/trunk/src/VBox/Runtime/VBox/log-vbox.cpp#L27).
 
-IPRT log group names (like RT_LDR) and logging flags are found in [/browser/trunk/include/iprt/log.h include/iprt/log.h] <br/>
-VirtualBox log group names (like DEV_VMM) and flags are found in [/browser/trunk/include/VBox/log.h include/VBox/log.h]
+IPRT log group names (like RT_LDR) and logging flags are found in [include/iprt/log.h](/browser/trunk/include/iprt/log.h) <br/>
+VirtualBox log group names (like DEV_VMM) and flags are found in [include/VBox/log.h](/browser/trunk/include/VBox/log.h)
 Also look for lines like "#define LOG_GROUP LOG_GROUP_DEV_VMM" in files where you want to add logging.
 
 VirtualBox uses the env.vars `VBOX_LOG`, `VBOX_LOG_DEST` and `VBOX_LOG_FLAGS` to
@@ -50,7 +50,7 @@ build of component/program. By default this destination is the release log file 
 VirtualBox home directory, which is rotated on creation. To set the destination, use the
 environment variable "VBOX_LOG_DEST" for debug logging and "VBOX_RELEASE_LOG_DEST" for
 release logging, add the prefix "file=" (if logging to a file) or "dir=" (directory) plus
-the file name / directory. See [/browser/trunk/src/VBox/Runtime/common/log/log.cpp#L265 Runtime/common/log/log.cpp] around line 265.  Example:
+the file name / directory. See [Runtime/common/log/log.cpp](/browser/trunk/src/VBox/Runtime/common/log/log.cpp#L265) around line 265.  Example:
 
   ```wiki
   export VBOX_LOG_DEST="dir=/tmp"
@@ -68,7 +68,7 @@ sparingly in performance-critical code.
 
 ## Ring-0 logging
 
-Logging from ring-0 context is by default using a hardcoded config found in [/browser/trunk/src/VBox/Runtime/VBox/log-vbox.cpp#L469 Runtime/VBox/log-vbox.cpp]. Since it would generally be more useful to get the ring-0 context log output in the same log file as the ring-3 and raw-mode context log statements when debugging VMM issues on the host, we've created (for *host* ring-0 logging!) a little hack for doing so: Add VBOX_WITH_R0_LOGGING=1 to LocalConfig.kmk or pass it to kmk in the command line. When using this hack the ring-0 logger will mostly use the same settings as the ring-3 logger.
+Logging from ring-0 context is by default using a hardcoded config found in [Runtime/VBox/log-vbox.cpp](/browser/trunk/src/VBox/Runtime/VBox/log-vbox.cpp#L469). Since it would generally be more useful to get the ring-0 context log output in the same log file as the ring-3 and raw-mode context log statements when debugging VMM issues on the host, we've created (for *host* ring-0 logging!) a little hack for doing so: Add VBOX_WITH_R0_LOGGING=1 to LocalConfig.kmk or pass it to kmk in the command line. When using this hack the ring-0 logger will mostly use the same settings as the ring-3 logger.
 
 When setting up ring-0 logging on a Linux guest using self-built additions, make sure that your changes to log-vbox.cpp really made it into log-vbox.c in the kernel module source code on the guest.  If you wish to enable ring-0 logging on a Linux guest using an official Additions build, you can modify VBox/log-vbox.c in the module source on the guest and force a rebuild and reload of the module.  If you wish to pass through guest ring-3 logging to the host, change the make file to build a debug version of the module.
 
